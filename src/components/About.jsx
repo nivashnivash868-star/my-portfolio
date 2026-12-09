@@ -8,7 +8,6 @@ import {
   Download, 
   ExternalLink,
   Code,
-  MapPin,
   Lock,
   CheckCircle2
 } from 'lucide-react';
@@ -78,45 +77,9 @@ export default function About({ onOpenResume }) {
           <div className="w-16 h-1 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-full mt-4" />
         </div>
 
-        {/* Two-Column Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-          
-          {/* Left Column: Photograph Frame */}
-          <div className="lg:col-span-5 flex justify-center">
-            <div className="relative max-w-sm w-full">
-              
-              {/* Outer Decorative Glow & Borders */}
-              <div className="absolute -inset-2 bg-gradient-to-tr from-blue-600 via-cyan-500 to-indigo-600 rounded-3xl blur-md opacity-25" />
-              
-              <div className="relative bg-[#0B1120] p-3 rounded-3xl border border-blue-500/30 shadow-2xl">
-                <div className="overflow-hidden rounded-2xl aspect-[3/4] bg-slate-900 relative">
-                  <img
-                    src={personalInfo.profilePhoto}
-                    alt="Nivash - Profile"
-                    className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-transparent to-transparent opacity-40 pointer-events-none" />
-                  
-                  {/* Location badge on photo */}
-                  <div className="absolute bottom-3 left-3 right-3 bg-white/90 backdrop-blur-md px-3 py-2 rounded-xl border border-slate-200/80 flex items-center gap-2">
-                    <MapPin className="w-4 h-4 text-blue-600 shrink-0" />
-                    <span className="text-xs font-semibold text-slate-800 truncate">
-                      {personalInfo.location}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Cyber Terminal Footer on Card */}
-                <div className="mt-3 px-2 py-1 flex items-center justify-between text-[11px] font-mono text-cyan-400">
-                  <span>SEC_VERIFY // OK</span>
-                  <span className="text-slate-400">ID: NIVASH</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: Biography & Information Cards */}
-          <div className="lg:col-span-7 flex flex-col items-start">
+        {/* Single-Column Centered Layout */}
+        <div className="max-w-4xl mx-auto">
+          <div className="flex flex-col items-start">
             
             {/* Bio Paragraphs */}
             <div className="space-y-4 text-slate-600 text-base sm:text-lg leading-relaxed mb-8">
