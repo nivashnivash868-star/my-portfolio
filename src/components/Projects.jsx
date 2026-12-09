@@ -12,7 +12,9 @@ import {
   Layers,
   ArrowUpRight,
   Info,
-  X
+  X,
+  Box,
+  Sparkles
 } from 'lucide-react';
 import { projects } from '../data/projects';
 
@@ -135,6 +137,57 @@ export default function Projects() {
       );
     }
 
+    if (project.id === 'namma-juice-can') {
+      return (
+        <div className="relative w-full h-48 bg-gradient-to-br from-[#0B1120] via-[#261809] to-[#140D05] overflow-hidden flex flex-col justify-between p-4 group-hover:scale-105 transition-transform duration-500">
+          <div className="flex items-center justify-between z-10">
+            <span className="px-2.5 py-1 rounded-md bg-amber-950/80 border border-amber-500/40 text-[11px] font-mono text-amber-300 font-semibold flex items-center gap-1.5">
+              <Box className="w-3.5 h-3.5" />
+              3D SCROLL EXPERIENCE
+            </span>
+            <span className="text-[10px] font-mono text-amber-400">R3F + GSAP</span>
+          </div>
+
+          <div className="z-10 flex items-center justify-between px-3 py-2.5 bg-amber-950/40 rounded-lg border border-amber-500/25 text-[10px] font-mono text-amber-200">
+            <span className="bg-amber-900/70 px-2 py-1 rounded border border-amber-400/30">6 Flavors</span>
+            <span className="text-amber-400">&rarr; Scroll Rig &rarr;</span>
+            <span className="bg-amber-900/70 px-2 py-1 rounded border border-amber-400/30">Six-Pack</span>
+          </div>
+
+          <div className="z-10 flex items-center justify-between text-[11px] font-mono text-amber-300">
+            <span>Kilnhouse 3D Can</span>
+            <span>Next.js 15 + Lenis</span>
+          </div>
+        </div>
+      );
+    }
+
+    if (project.id === 'cinema-portfolio') {
+      return (
+        <div className="relative w-full h-48 bg-gradient-to-br from-[#0B1120] via-[#271024] to-[#140715] overflow-hidden flex flex-col justify-between p-4 group-hover:scale-105 transition-transform duration-500">
+          <div className="flex items-center justify-between z-10">
+            <span className="px-2.5 py-1 rounded-md bg-pink-950/80 border border-pink-500/40 text-[11px] font-mono text-pink-300 font-semibold flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5" />
+              3D WEBGL ATRIUM
+            </span>
+            <span className="text-[10px] font-mono text-pink-400">THREE.JS + GLB</span>
+          </div>
+
+          <div className="relative h-20 w-full rounded-lg border border-pink-500/20 bg-pink-950/20 overflow-hidden flex items-center justify-center">
+            <div className="cyber-grid-dark absolute inset-0 opacity-40"></div>
+            <div className="text-[11px] font-mono text-pink-200 bg-black/60 px-3 py-1 rounded-md border border-pink-500/30 z-10">
+              Particle-Morphing Sculptures
+            </div>
+          </div>
+
+          <div className="z-10 flex items-center justify-between text-[11px] font-mono text-pink-300">
+            <span>Spatial Camera UI</span>
+            <span>Baked Lightmaps</span>
+          </div>
+        </div>
+      );
+    }
+
     // TECH FORGE
     return (
       <div className="relative w-full h-48 bg-gradient-to-br from-[#0B1120] via-[#1E112A] to-[#120B1F] overflow-hidden flex flex-col justify-between p-4 group-hover:scale-105 transition-transform duration-500">
@@ -179,34 +232,19 @@ export default function Projects() {
             My Projects
           </h2>
           <p className="mt-3 text-slate-600 max-w-2xl text-base sm:text-lg">
-            Five featured projects engineered across cybersecurity, emergency systems, relational analytics, civic dashboards, and knowledge graphs.
+            Seven featured projects engineered across cybersecurity, emergency systems, relational analytics, civic dashboards, knowledge graphs, and 3D WebGL experiences.
           </p>
           <div className="w-16 h-1 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-full mt-4" />
         </div>
 
         {/* 
           Project Grid:
-          Desktop: 3 in first row (cols 1, 2, 3) and 2 in second row (centered or spanned)!
+          Desktop: 3 per row for the first 6, and remaining centered below.
           Tablet: 2 per row.
           Mobile: 1 per row.
         */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          
-          {/* Row 1: Projects 1, 2, 3 */}
-          {projects.slice(0, 3).map((project) => (
-            <ProjectCard 
-              key={project.id} 
-              project={project} 
-              renderThumbnail={renderThumbnail} 
-              onSelect={() => setSelectedProject(project)}
-            />
-          ))}
-
-        </div>
-
-        {/* Row 2: Projects 4 & 5 (Desktop 2-card centered layout) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-5xl mx-auto mt-8">
-          {projects.slice(3, 5).map((project) => (
+          {projects.slice(0, 6).map((project) => (
             <ProjectCard 
               key={project.id} 
               project={project} 
@@ -215,6 +253,20 @@ export default function Projects() {
             />
           ))}
         </div>
+
+        {projects.length > 6 && (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8">
+            {projects.slice(6).map((project, idx) => (
+              <div key={project.id} className={projects.slice(6).length === 1 && idx === 0 ? 'lg:col-start-2' : ''}>
+                <ProjectCard 
+                  project={project} 
+                  renderThumbnail={renderThumbnail} 
+                  onSelect={() => setSelectedProject(project)}
+                />
+              </div>
+            ))}
+          </div>
+        )}
 
       </div>
 

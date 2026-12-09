@@ -160,6 +160,73 @@ export const projects = [
     },
     hasLiveDemo: false,
     visualType: "knowledge-graph"
+  },
+  {
+    id: "namma-juice-can",
+    name: "NAMMA JUICE CAN",
+    title: "Kilnhouse — Scroll-Driven 3D Beverage Brand Experience",
+    repoUrl: "https://github.com/nivashnivash868-star/Namma-Juice-can",
+    category: "Creative 3D & WebGL",
+    tagline: "Scroll-driven 3D tin can experience with GSAP ScrollTrigger, R3F & six-pack builder",
+    description: "An immersive scroll-driven 3D website experience and playbook for a craft beverage brand, Kilnhouse. Built around a fixed transparent Three.js canvas behind DOM sections where a single 3D can transitions across six flavors, ingredient characters, a scrollable pour, and an interactive six-pack builder.",
+    techStack: [
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
+      "Three.js",
+      "React Three Fiber",
+      "GSAP",
+      "Lenis",
+      "Zustand",
+      "Tailwind CSS"
+    ],
+    features: [
+      "Fixed transparent Three.js / React Three Fiber canvas synchronized with DOM sections",
+      "Single GSAP ScrollTrigger timeline with Lenis smooth scrolling",
+      "Six-flavor hero slider, dynamic lighting, condensation & pour animations",
+      "Interactive six-pack builder and cart state managed via Zustand"
+    ],
+    image: null,
+    colorScheme: {
+      primary: "#F59E0B",
+      glow: "rgba(245, 158, 11, 0.25)",
+      badgeBg: "bg-amber-50 text-amber-700 border-amber-200"
+    },
+    hasLiveDemo: false,
+    visualType: "creative-3d"
+  },
+  {
+    id: "cinema-portfolio",
+    name: "CINEMA PORTFOLIO",
+    title: "3D WebGL Atrium Portfolio & Particle-Morphing Showcase",
+    repoUrl: "https://github.com/nivashnivash868-star/cinema-portfolio",
+    category: "3D WebGL & Spatial UI",
+    tagline: "Interactive 3D architectural atrium with particle-morphing project sculptures",
+    description: "An interactive 3D WebGL atrium portfolio featuring a GLB architectural scene with baked lightmaps, particle-morphing project sculptures, spatial camera transitions, and an integrated About/Contact view powered by a single-source portfolio.config.json automation pipeline.",
+    techStack: [
+      "Three.js",
+      "WebGL",
+      "GLB / 3D",
+      "JavaScript",
+      "HTML5",
+      "CSS3",
+      "Node.js",
+      "JSON Config"
+    ],
+    features: [
+      "Interactive 3D architectural atrium scene with GLB models & baked lightmaps",
+      "Particle-morphing 3D project sculptures with spatial camera transitions",
+      "Zero-build-step configuration driven by portfolio.config.json & apply-config.mjs",
+      "Integrated About, live local clock, and video/WebP project showcase slots"
+    ],
+    image: null,
+    colorScheme: {
+      primary: "#EC4899",
+      glow: "rgba(236, 72, 153, 0.25)",
+      badgeBg: "bg-pink-50 text-pink-700 border-pink-200"
+    },
+    hasLiveDemo: false,
+    visualType: "webgl-atrium"
   }
 ];
 
